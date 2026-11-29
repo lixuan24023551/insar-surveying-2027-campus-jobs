@@ -1,15 +1,15 @@
 # 2027届 InSAR / 测绘工程 / 资源与环境秋招岗位表
 
-> 最近核验：2026-11-28（北京时间）｜主表 **49 家单位**｜每天 12:00 核查并更新
+> 最近核验：2026-11-29（北京时间）｜主表 **51 家单位**｜每天 12:00 核查并更新
 
 面向 **InSAR、测绘工程（按专业代码 085704 整理）、资源与环境（0857，限测绘/遥感/地理信息相关方向）** 的全国公开招聘信息。
 
 ## 数据概览
 
-- 可投递或官方岗位页仍可查：**49 家**（不代表所有名额均未招满）。
+- 可投递或官方岗位页仍可查：**51 家**（不代表所有名额均未招满）。
 - 明确出现 InSAR：**3 家**；明确标注 085704：**4 家**。
-- 招满即止：**3 家**；未注明截止：**22 家**。
-- 已截止、待正式公告或非校招备选：**26 条**，见 [`data/watchlist_and_excluded.csv`](data/watchlist_and_excluded.csv)。
+- 招满即止：**4 家**；未注明截止：**23 家**。
+- 已截止、待正式公告或非校招备选：**29 条**，见 [`data/watchlist_and_excluded.csv`](data/watchlist_and_excluded.csv)。
 - 机器可读完整数据：[`data/jobs.csv`](data/jobs.csv)；运行生成脚本可得到可筛选工作簿 `2027_campus_jobs.xlsx`。
 
 ## 在招岗位（按明确截止日期优先排序）
@@ -22,6 +22,7 @@
 |---|---|---|---|---|
 | 中国铁路成都局集团有限公司 | 测绘；遥感；GIS（工务岗专业含测绘工程，以岗位信息表为准） | 工务及线桥、站房设备维护等操作技能岗位 | 2026-12-16 | [公告](https://rczp.china-railway.com.cn/page/platform/company_index.html?parentId=384) |
 | 中国铁路沈阳局集团有限公司 | 测绘工程（线桥、站房设备维护岗专业含测绘工程）；环境工程 | 铁路线桥、站房设备维护岗位（工务岗70人） | 2026-12-20 | [公告](https://job.dlut.edu.cn/frontpage/dlut/html/recruitmentFairForm.html?id=89947c126a9a4257ab3795b660b1f1ec) |
+| 中国黄金集团地质有限公司 | 测绘；测量 | 测量专员（1人，承担测量立项、设计、施工、质量控制与报告编制） | 未注明 | [公告](https://jdjyw.jlu.edu.cn/portal/jyzp/recruit/details?id=2eec4cdac48e4572b47f2db943eae990) |
 | 中铁二院工程集团有限责任公司 | 测绘；遥感；GIS | 测绘类相关岗位 | 2026-11-30 | [公告](https://job.xjtu.edu.cn/xsfw/sys/emaphome/website/template/recruitmentDetail.html?gwid=3446b972e4f24aa38ebfa9432c08ac15&menuid=3446b972e4f24aa38ebfa9432c08ac15&msg=loading) |
 | 沈阳市勘察测绘研究院有限公司 | 测绘；遥感；自然资源调查 | 测绘工程师；调查监测工程师等 | 2026-11-30 | [公告](https://gzw.shenyang.gov.cn/rcdwjszl/202610/t20261020_5105555.html) |
 | 中煤航测遥感集团有限公司 | 测绘；遥感；GIS | 测绘地理信息；遥感应用；技术研发；软件开发 | 2026-12-09 | [官网](https://arscmh.com/info/10385) |
@@ -35,7 +36,7 @@
 | 中煤湖北地质局集团有限公司 | 085704；测绘；GIS | 测绘研发与地理信息技术岗 | 2027-06-30 | [官网](https://hubei.ccgc.cn/html/1365/2026-11-16/44908.html) |
 | 甘肃省地质矿产勘查开发局测绘勘查院 | 085704；测绘；遥感 | 测绘地理信息相关专业技术岗位 | 2027-05-31 | [官网](https://www.gsdkj.net/NoticeContent?aboutId=94af571e-81a9-4407-9f7d-d9e6d0c9ca6a) |
 | 长光卫星技术股份有限公司 | 测绘；遥感；资源与环境；GIS | 遥感测绘工程师；算法工程师；软件开发工程师 | 2027-05-31 | [网申](https://job.nfu.edu.cn/Zhaopin/xiaozhao.html?id=ce93d1fb-d38d-a27f-78a7-67e50bdca6fa&type=1) |
-| 中国科学院空天信息创新研究院 | 测绘；遥感；SAR；GIS | 空天信息、遥感与测绘相关科研岗位 | 2026-12-31 | [公告](https://job.nudt.edu.cn/campus/view/id/1007056) |
+| 新疆水利水电勘测设计研究院有限责任公司（新疆疆海测绘科技分公司） | 测绘；航空摄影测量；遥感；GIS | 测绘工程岗（1人，专业技术岗；公司另招水利、勘察、信息化等共20人） | 2026-12-30 | [附件](https://jdjyw.jlu.edu.cn/portal/jyzp/recruit/details?id=0807fd39a3fc46549129f3cabb83fd59) |
 
 ## 截止时间与状态口径
 
