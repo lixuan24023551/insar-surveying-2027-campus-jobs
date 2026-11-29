@@ -1,0 +1,29 @@
+name: sync-once
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-once.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch data
+        run: |
+          curl -fsSL https://aka.doubaocdn.com/s/sHITBtdFN5 -o data/jobs.csv
+          curl -fsSL https://aka.doubaocdn.com/s/7BXhltcUSu -o data/watchlist_and_excluded.csv
+          curl -fsSL https://aka.doubaocdn.com/s/JdLJvwpKeI -o README.md
+          curl -fsSL https://aka.doubaocdn.com/s/s3l0gvV7hf -o scripts/build_outputs.py
+      - name: install
+        run: pip install openpyxl
+      - name: build
+        run: python3 scripts/build_outputs.py
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "data: 2026-11-29 update (2 new units, deadline notes)" || echo "no change"
+          git push
