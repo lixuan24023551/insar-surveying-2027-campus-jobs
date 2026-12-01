@@ -35,10 +35,10 @@
 | 河南省中工设计研究院集团股份有限公司（设研院） | 测绘；遥感；GIS | 测绘岗（5人，地理信息与遥感相关工作；另有博士地理信息/遥感岗2人） | 2026-12-31 | [简章](http://job.haut.edu.cn/module/position_brief_detail/id-115175/nid-8782) |
 | 中国电建集团华东勘测设计研究院有限公司 | InSAR；测绘；遥感；GIS | 防灾应急监测工程师（J12706，浙江华东岩土勘察设计研究院） | 未注明（以岗位页为准） | [官网](https://hdec.zhiye.com/jobs) |
 | 广州市城市规划勘测设计研究院有限公司（GZPI） | 测绘；遥感；GIS | 测绘地理信息岗（测量，20人） | 未注明（网申9月启动，11月起发放offer） | [简章](https://scc.pku.edu.cn/frontpage/pku/html/recruitmentinfoForm.html?positionDetailId=59ecc240a1e744178a8cfeb79ebe81ab) |
-| 莫干山地信实验室 | 测绘；遥感；GIS | 测绘遥感与地理信息科研技术岗位 | 招满即止 | [公告](https://cug.91wllm.cn/news/view/aid/331565/tag/xgxq) |
+| 云南南方地勘工程有限公司 | 0857；085704；测绘；遥感 | 遥感与测绘技术岗 | 未注明 | [公告](http://job.kmust.edu.cn/detail/career?id=732092) |
 | 中煤湖北地质局集团有限公司 | 085704；测绘；GIS | 测绘研发与地理信息技术岗 | 2027-06-30 | [官网](https://hubei.ccgc.cn/html/1365/2026-11-16/44908.html) |
 | 甘肃省地质矿产勘查开发局测绘勘查院 | 085704；测绘；遥感 | 测绘地理信息相关专业技术岗位 | 2027-05-31 | [官网](https://www.gsdkj.net/NoticeContent?aboutId=94af571e-81a9-4407-9f7d-d9e6d0c9ca6a) |
-| 长光卫星技术股份有限公司 | 测绘；遥感；资源与环境；GIS | 遥感测绘工程师；算法工程师；软件开发工程师 | 2027-05-31 | [官网](https://cgwx.hotjob.cn/) |
+| 长光卫星技术股份有限公司 | 测绘；遥感；资源与环境；GIS | 遥感测绘工程师；算法工程师；软件开发工程师 | 2027-05-31 | [网申](https://job.nfu.edu.cn/Zhaopin/xiaozhao.html?id=ce93d1fb-d38d-a27f-78a7-67e50bdca6fa&type=1) |
 
 ## 截止时间与状态口径
 
