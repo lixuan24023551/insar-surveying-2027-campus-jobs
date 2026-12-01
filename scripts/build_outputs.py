@@ -14,7 +14,7 @@ from openpyxl.utils import get_column_letter
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "jobs.csv"
 WATCH = ROOT / "data" / "watchlist_and_excluded.csv"
-AS_OF = date(2026, 11, 30)
+AS_OF = date(2026, 12, 1)
 FIELDS = [
     "id", "unit", "unit_type", "recruitment_type", "target", "education",
     "match_tags", "positions", "work_locations", "application", "deadline",
@@ -28,8 +28,8 @@ HEADERS = [
     "来源级别", "最近核验", "备注",
 ]
 WIDTHS = [7, 34, 16, 26, 28, 26, 28, 44, 32, 48, 28, 25, 25, 17, 50, 25, 15, 55]
-KEY_ROWS = [53, 49, 50, 51, 5, 4, 1, 2, 3, 47, 48, 46, 25, 36, 11, 13, 14, 52]
-KEY_LABELS = {53: "公告", 49: "公告", 50: "公告", 51: "公告", 52: "附件", 5: "公告", 4: "公告", 1: "官网", 2: "公告", 3: "职位页", 47: "公告", 48: "简章", 46: "官网", 25: "简章", 36: "公告", 11: "官网", 13: "官网", 14: "网申", 27: "公告"}
+KEY_ROWS = [53, 1, 52, 50, 55, 54, 5, 34, 2, 3, 47, 48, 46, 25, 36, 11, 13, 14]
+KEY_LABELS = {53: "公告", 1: "官网", 52: "公告", 50: "公告", 55: "官网", 54: "简章", 5: "公告", 34: "官网", 2: "公告", 3: "职位页", 47: "公告", 48: "简章", 46: "官网", 25: "简章", 36: "公告", 11: "官网", 13: "官网", 14: "网申", 27: "公告"}
 
 
 def load(path: Path) -> list[dict[str, str]]:
@@ -57,11 +57,20 @@ def validate(rows: list[dict[str, str]]) -> None:
         date.fromisoformat(row["last_verified"])
 
 
+def is_expired(row: dict[str, str]) -> bool:
+    return row["status"].startswith("已截止")
+
+
 def deadline_key(row: dict[str, str]) -> tuple[int, str, str]:
     match = re.match(r"(20\d{2}-\d{2}-\d{2})", row["deadline"])
     if match:
         return 0, match.group(1), row["unit"]
     return (1 if "招满即止" in row["deadline"] else 2), "9999-12-31", row["unit"]
+
+
+def order_key(row: dict[str, str]) -> tuple[int, int, str, str]:
+    head = deadline_key(row)
+    return (1 if is_expired(row) else 0, *head)
 
 
 def md(text: str) -> str:
@@ -74,17 +83,20 @@ def build_readme(rows: list[dict[str, str]], watch: list[dict[str, str]]) -> Non
     code = sum("085704" in r["match_tags"] for r in rows)
     rolling = sum("招满即止" in r["deadline"] for r in rows)
     unknown = sum("未注明" in r["deadline"] for r in rows)
+    active = [r for r in rows if not is_expired(r)]
+    expired = [r for r in rows if is_expired(r)]
     lines = [
         "# 2027届 InSAR / 测绘工程 / 资源与环境秋招岗位表", "",
-        f"> 最近核验：{AS_OF.isoformat()}（北京时间）｜主表 **{len(rows)} 家单位**｜每天 12:00 核查并更新", "",
+        f"> 最近核验：{AS_OF.isoformat()}（北京时间）｜主表 **{len(rows)} 家单位**：仍可投/岗位页可查 **{len(active)} 家**，已截止 **{len(expired)} 家**（置底）｜每天 12:00 核查并更新", "",
         "面向 **InSAR、测绘工程（按专业代码 085704 整理）、资源与环境（0857，限测绘/遥感/地理信息相关方向）** 的全国公开招聘信息。", "",
         "## 数据概览", "",
-        f"- 可投递或官方岗位页仍可查：**{len(rows)} 家**（不代表所有名额均未招满）。",
+        f"- 可投递或官方岗位页仍可查：**{len(active)} 家**（不代表所有名额均未招满）。",
+        f"- 已截止但专业、方向匹配：**{len(expired)} 家**，按用户要求保留在主表末尾并醒目标注。",
         f"- 明确出现 InSAR：**{insar} 家**；明确标注 085704：**{code} 家**。",
         f"- 招满即止：**{rolling} 家**；未注明截止：**{unknown} 家**。",
         f"- 已截止、待正式公告或非校招备选：**{len(watch)} 条**，见 [`data/watchlist_and_excluded.csv`](data/watchlist_and_excluded.csv)。",
         "- 机器可读完整数据：[`data/jobs.csv`](data/jobs.csv)；运行生成脚本可得到可筛选工作簿 `2027_campus_jobs.xlsx`。", "",
-        "## 在招岗位（按明确截止日期优先排序）", "",
+        "## 在招岗位（按明确截止日期优先排序，已截止置底）", "",
         "完整表格以 [`data/jobs.csv`](data/jobs.csv) 为准，包含单位类型、招聘对象、学历、专业代码、岗位、城市、网申入口、截止口径、公告来源和备注等 18 个字段。", "",
         "### 最近截止与重点匹配", "",
         "| 单位 | 匹配方向 | 相关岗位 | 截止时间 | 投递/来源 |",
@@ -101,7 +113,8 @@ def build_readme(rows: list[dict[str, str]], watch: list[dict[str, str]]) -> Non
         "- **页面/职位有效期**：只是高校页面或职位有效期，不等于企业承诺的统一截止日。",
         "- **第三方集团批次口径**：只作提醒，官方岗位页未单列日期时标注“待官方确认”。",
         "- **招满即止 / 未注明**：没有可核验的固定日期，不应理解为长期有效。",
-        "- 主表只保留公告、网申页或近期职位记录仍可查的单位；发现明确过期后移入排除表。", "",
+        "- **已截止置底**：专业和方向口径匹配、但已确认截止的记录保留在主表末尾，状态标为“已截止”，便于复盘与关注补录/新批次。",
+        "- 主表只保留公告、网申页或近期职位记录仍可查的单位；发现明确过期后置底，缺失校招资格或专业不符的移入排除表。", "",
         "## 收录边界", "",
         "1. 首版以 2027 届秋招为主，兼顾当前仍可投的相关校园岗位；严格限定测绘、遥感、GIS、InSAR、导航或资源与环境相关方向。",
         "2. “全国所有单位”无法由公开网络一次性证明穷尽。本仓库是**公开渠道可核验合集**，通过每日更新持续补漏，不作绝对穷尽承诺。",
@@ -143,7 +156,7 @@ def build_excel(rows: list[dict[str, str]], watch: list[dict[str, str]]) -> None
     ws = wb.active
     ws.title = "在招岗位"
     ws.append(HEADERS)
-    ordered = sorted(rows, key=deadline_key)
+    ordered = sorted(rows, key=order_key)
     for row in ordered:
         ws.append([row[key] for key in FIELDS])
     style_sheet(ws, WIDTHS)
@@ -154,19 +167,27 @@ def build_excel(rows: list[dict[str, str]], watch: list[dict[str, str]]) -> None
                 cell.hyperlink = cell.value
                 cell.font = Font(name="Arial", size=9, color="0563C1", underline="single")
     for r, row in enumerate(ordered, 2):
+        if is_expired(row):
+            for col in range(1, ws.max_column + 1):
+                ws.cell(r, col).fill = PatternFill("solid", fgColor="EDEDED")
+            ws.cell(r, 13).font = Font(name="微软雅黑", size=10, bold=True, color="C00000")
+            continue
         match = re.match(r"(20\d{2}-\d{2}-\d{2})", row["deadline"])
         if match and 0 <= (date.fromisoformat(match.group(1)) - AS_OF).days <= 7:
             ws.cell(r, 11).fill = PatternFill("solid", fgColor="FCE8E6")
         elif "招满即止" in row["deadline"]:
             ws.cell(r, 11).fill = PatternFill("solid", fgColor="E8F3E8")
 
+    active_count = sum(not is_expired(row) for row in rows)
+    expired_count = len(rows) - active_count
     info = wb.create_sheet("使用说明")
     info_rows = [
         ("项目", "说明"), ("最近核验", f"{AS_OF.isoformat()}（北京时间）"),
-        ("记录数", f"{len(rows)}家在招/岗位页可查；{len(watch)}条待关注或排除"),
+        ("记录数", f"主表 {len(rows)} 家：仍在招/可查 {active_count} 家，已截止 {expired_count} 家；另 {len(watch)} 条待关注或排除"),
+        ("排序", "仍在招/官方岗位页可查在前，已截止统一置底；明确截止日期优先"),
         ("专业代码", "用户原文087504暂按085704测绘工程整理"),
         ("收录边界", "0857仅收录测绘、遥感、GIS、InSAR相关方向，不扩展到所有环境类岗位"),
-        ("颜色", "红色=7天内截止；绿色=招满即止"),
+        ("颜色", "红色=7天内截止；绿色=招满即止；灰色行=已截止保留记录"),
         ("完整性", "公开渠道可核验合集，不作绝对穷尽承诺；每天12点持续更新"),
         ("提示", "未注明截止不等于长期有效；投递前请复核官方公告与网申状态"),
     ]
@@ -199,7 +220,8 @@ def main() -> None:
     validate(rows)
     build_readme(rows, watch)
     build_excel(rows, watch)
-    print(f"OK: {len(rows)} active records; {len(watch)} watch/excluded records")
+    active = sum(not is_expired(row) for row in rows)
+    print(f"OK: {active} active/checkable records; {len(rows) - active} expired records at bottom; {len(watch)} watch/excluded records")
 
 
 if __name__ == "__main__":
