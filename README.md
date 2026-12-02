@@ -1,16 +1,16 @@
 # 2027届 InSAR / 测绘工程 / 资源与环境秋招岗位表
 
-> 最近核验：2026-12-01（北京时间）｜主表 **54 家单位**：仍可投/岗位页可查 **53 家**，已截止 **1 家**（置底）｜每天 12:00 核查并更新
+> 最近核验：2026-12-02（北京时间）｜主表 **58 家单位**：仍可投/岗位页可查 **57 家**，已截止 **1 家**（置底）｜每天 12:00 核查并更新
 
 面向 **InSAR、测绘工程（按专业代码 085704 整理）、资源与环境（0857，限测绘/遥感/地理信息相关方向）** 的全国公开招聘信息。
 
 ## 数据概览
 
-- 可投递或官方岗位页仍可查：**53 家**（不代表所有名额均未招满）。
+- 可投递或官方岗位页仍可查：**57 家**（不代表所有名额均未招满）。
 - 已截止但专业、方向匹配：**1 家**，按用户要求保留在主表末尾并醒目标注。
 - 明确出现 InSAR：**3 家**；明确标注 085704：**4 家**。
-- 招满即止：**4 家**；未注明截止：**25 家**。
-- 已截止、待正式公告或非校招备选：**32 条**，见 [`data/watchlist_and_excluded.csv`](data/watchlist_and_excluded.csv)。
+- 招满即止：**4 家**；未注明截止：**32 家**。
+- 已截止、待正式公告或非校招备选：**33 条**，见 [`data/watchlist_and_excluded.csv`](data/watchlist_and_excluded.csv)。
 - 机器可读完整数据：[`data/jobs.csv`](data/jobs.csv)；运行生成脚本可得到可筛选工作簿 `2027_campus_jobs.xlsx`。
 
 ## 在招岗位（按明确截止日期优先排序，已截止置底）
@@ -25,6 +25,8 @@
 | 中煤航测遥感集团有限公司 | 测绘；遥感；GIS | 测绘地理信息；遥感应用；技术研发；软件开发 | 2026-12-09 | [官网](https://arscmh.com/info/10385) |
 | 新疆水利水电勘测设计研究院有限责任公司（新疆疆海测绘科技分公司） | 测绘；航空摄影测量；遥感；GIS | 测绘工程岗（1人，专业技术岗；公司另招水利、勘察、信息化等共20人） | 2026-12-30 | [公告](https://jdjyw.jlu.edu.cn/portal/jyzp/recruit/details?id=0807fd39a3fc46549129f3cabb83fd59) |
 | 中国铁路沈阳局集团有限公司 | 测绘工程（线桥、站房设备维护岗专业含测绘工程）；环境工程 | 铁路线桥、站房设备维护岗位（工务岗70人） | 2026-12-20 | [公告](https://job.dlut.edu.cn/frontpage/dlut/html/recruitmentFairForm.html?id=89947c126a9a4257ab3795b660b1f1ec) |
+| 中交广州航道局有限公司 | 测绘工程；GIS（勘察测量类） | 校招勘察测绘岗（2人） | 未注明 | [官网](https://www.ccgdc.com/channels/1973.html) |
+| 中国电力工程顾问集团西南电力设计院有限公司（中国能建西南院） | 测绘工程 | 测绘工程师（招聘计划第11项） | 2026-12-31 | [简章](https://jy.scu.edu.cn/index/index/employdetail.html?data=MDAwMDAwMDAwMJG6n3_Ed6imi4qQtLh5eJaKz7auyGHRp7ugzc-GnZ2skMx9ZMN4gtKLipCwxKF0lZC5sq-0gqJv) |
 | 中交第二航务工程勘察设计院有限公司（二航院） | 测绘工程；工程测量 | 测绘工程岗 | 未注明（集团批次第三方口径 2026-12-01） | [官网](https://www.ctesi.com.cn/teachers_complex.aspx?nid=26) |
 | 洛阳栾川钼业集团股份有限公司（洛阳钼业） | 测绘；遥感；GIS（技术类） | 技术类（专业含测绘方向，未单列测绘岗位） | 未注明（高校页面标注 2026-12-29 过期） | [简章](https://career.cup.edu.cn/campus/view/id/460592) |
 | 中铁二院工程集团有限责任公司 | 测绘；遥感；GIS | 测绘类相关岗位 | 2027-05-30（川大渠道岗位页有效期；高校批次 2026-11-30 已截止） | [公告](https://job.xjtu.edu.cn/xsfw/sys/emaphome/website/template/recruitmentDetail.html?gwid=3446b972e4f24aa38ebfa9432c08ac15&menuid=3446b972e4f24aa38ebfa9432c08ac15&msg=loading) |
