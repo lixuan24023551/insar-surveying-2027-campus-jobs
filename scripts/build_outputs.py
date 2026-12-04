@@ -14,7 +14,7 @@ from openpyxl.utils import get_column_letter
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "jobs.csv"
 WATCH = ROOT / "data" / "watchlist_and_excluded.csv"
-AS_OF = date(2026, 12, 3)
+AS_OF = date(2026, 12, 4)
 FIELDS = [
     "id", "unit", "unit_type", "recruitment_type", "target", "education",
     "match_tags", "positions", "work_locations", "application", "deadline",
