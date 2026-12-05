@@ -1,0 +1,21 @@
+name: sync-once
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch data
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/vYUCxprcby" -o data/jobs.csv
+          curl -fsSL "https://aka.doubaocdn.com/s/nPoIYzZbnP" -o data/watchlist_and_excluded.csv
+          curl -fsSL "https://aka.doubaocdn.com/s/jQaUbH17UQ" -o README.md
+      - name: Commit
+        run: |
+          git config user.name "lixuan24023551"
+          git config user.email "1979195918@qq.com"
+          git add data/jobs.csv data/watchlist_and_excluded.csv README.md
+          git commit -m "data: 2026-12-05 全国轮核验（新增中化福建院、林草局发展院置底）" || exit 0
+          git push
