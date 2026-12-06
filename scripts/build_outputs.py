@@ -14,7 +14,7 @@ from openpyxl.utils import get_column_letter
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "jobs.csv"
 WATCH = ROOT / "data" / "watchlist_and_excluded.csv"
-AS_OF = date(2026, 12, 4)
+AS_OF = date(2026, 12, 6)
 FIELDS = [
     "id", "unit", "unit_type", "recruitment_type", "target", "education",
     "match_tags", "positions", "work_locations", "application", "deadline",
@@ -28,8 +28,8 @@ HEADERS = [
     "来源级别", "最近核验", "备注",
 ]
 WIDTHS = [7, 34, 16, 26, 28, 26, 28, 44, 32, 48, 28, 25, 25, 17, 50, 25, 15, 55]
-KEY_ROWS = [53, 1, 61, 52, 50, 56, 57, 55, 54, 5, 34, 2, 3, 47, 48, 46, 25, 36, 11, 13, 14]
-KEY_LABELS = {53: "公告", 1: "官网", 61: "公告", 52: "公告", 50: "公告", 56: "官网", 57: "简章", 55: "官网", 54: "简章", 5: "公告", 34: "官网", 2: "公告", 3: "职位页", 47: "公告", 48: "简章", 46: "官网", 25: "简章", 36: "公告", 11: "官网", 13: "官网", 14: "网申"}
+KEY_ROWS = [68, 66, 53, 1, 61, 52, 50, 56, 57, 55, 54, 5, 34, 2, 3, 47, 48, 46, 25, 36, 11, 13, 14]
+KEY_LABELS = {68: "公告", 66: "公告", 53: "公告", 1: "官网", 61: "公告", 52: "公告", 50: "公告", 56: "官网", 57: "简章", 55: "官网", 54: "简章", 5: "公告", 34: "官网", 2: "公告", 3: "职位页", 47: "公告", 48: "简章", 46: "官网", 25: "简章", 36: "公告", 11: "官网", 13: "官网", 14: "网申"}
 
 
 def load(path: Path) -> list[dict[str, str]]:
@@ -123,7 +123,7 @@ def build_readme(rows: list[dict[str, str]], watch: list[dict[str, str]]) -> Non
         "5. 任何投递前，请点击来源与网申入口核对岗位是否仍开放、专业目录、学历、工作地和材料要求。", "",
         "## 每日更新规则", "",
         "- 每天 12:00（Asia/Shanghai）检查新增公告、截止状态、网申入口及已有记录变化。",
-        "- 新增记录必须有来源；明确过期的记录移出主表，并保留排除原因。",
+        "- 新增记录必须有来源；明确过期但专业/方向仍匹配的记录置主表末尾并标注“已截止”，不删除。",
         "- 更新 `data/jobs.csv` 后运行 `python3 scripts/build_outputs.py`，重新生成 README 与 Excel。",
         "- GitHub Actions 在推送及每天 04:00 UTC（北京时间 12:00）执行数据校验和产物重建检查。", "",
         "## 本地重建", "", "```bash", "python3 -m pip install -r requirements.txt",
