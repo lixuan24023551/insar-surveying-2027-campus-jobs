@@ -1,0 +1,22 @@
+name: sync-once
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch data
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/kP3TryquW3" -o data/jobs.csv
+          curl -fsSL "https://aka.doubaocdn.com/s/Ur4E5J1l3p" -o data/watchlist_and_excluded.csv
+          curl -fsSL "https://aka.doubaocdn.com/s/E1xdlA5H71" -o README.md
+          curl -fsSL "https://aka.doubaocdn.com/s/XwZYqkwUq9" -o scripts/build_outputs.py
+      - name: Commit
+        run: |
+          git config user.name "lixuan24023551"
+          git config user.email "1979195918@qq.com"
+          git add data/jobs.csv data/watchlist_and_excluded.csv README.md scripts/build_outputs.py
+          git commit -m "data: 2026-12-09 核验轮（新增甘肃水电设计院，主表 71 家）" || exit 0
+          git push
