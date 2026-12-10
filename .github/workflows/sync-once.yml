@@ -1,0 +1,26 @@
+name: sync-once
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+# national sync 2026-12-10
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch data
+        run: |
+          set -e
+          curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/ySPyT3DNq6" -o data/jobs.csv
+          curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/dbLZqgsaTi" -o data/watchlist_and_excluded.csv
+          curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/otRqqbZeG0" -o README.md
+          curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/PwKQ2rUGDg" -o scripts/build_outputs.py
+          wc -c data/jobs.csv data/watchlist_and_excluded.csv README.md scripts/build_outputs.py
+      - name: Commit
+        run: |
+          git config user.name "lixuan24023551"
+          git config user.email "1979195918@qq.com"
+          git add data/jobs.csv data/watchlist_and_excluded.csv README.md scripts/build_outputs.py
+          git commit -m "data: 2026-12-10 全国轮核验（中煤航测截止置底，待关注扩至43条）" || exit 0
+          git push
