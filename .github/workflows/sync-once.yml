@@ -1,0 +1,28 @@
+name: sync-once
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+# national sync 2026-12-11
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch data
+        run: |
+          set -e
+          curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/YDCsAqlh2S" -o data/jobs.csv
+          curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/DtoZSdRhnY" -o data/watchlist_and_excluded.csv
+          curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/i5X6t5rVm1" -o README.md
+          curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/aKdiIm3jme" -o scripts/build_outputs.py
+          python3 -m pip install -q -r requirements.txt
+          python3 scripts/build_outputs.py
+          wc -c data/jobs.csv data/watchlist_and_excluded.csv README.md scripts/build_outputs.py
+      - name: Commit
+        run: |
+          git config user.name "lixuan24023551"
+          git config user.email "1979195918@qq.com"
+          git add data/jobs.csv data/watchlist_and_excluded.csv README.md scripts/build_outputs.py
+          git commit -m "data: 2026-12-11 全国轮核验（新增华东空管等4家，主表75家）" || exit 0
+          git push
