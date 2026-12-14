@@ -1,0 +1,26 @@
+name: sync-once
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+# national sync 2026-12-14
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch data
+        run: |
+          set -e
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/dwTt2ghQq1" -o data/jobs.csv
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/arKiSclzrM" -o data/watchlist_and_excluded.csv
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/OCvHC8Vk6H" -o README.md
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/LCNBCIeCkD" -o scripts/build_outputs.py
+          wc -c data/jobs.csv data/watchlist_and_excluded.csv README.md scripts/build_outputs.py
+      - name: Commit
+        run: |
+          git config user.name "lixuan24023551"
+          git config user.email "1979195918@qq.com"
+          git add data/jobs.csv data/watchlist_and_excluded.csv README.md scripts/build_outputs.py
+          git commit -m "data: 2026-12-14 全国复核" || exit 0
+          git push
