@@ -1,0 +1,23 @@
+name: sync-once
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+# national script sync 2026-12-16
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch script
+        run: |
+          set -e
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/UJ9RhgGzOa" -o scripts/build_outputs.py
+          wc -c scripts/build_outputs.py
+      - name: Commit
+        run: |
+          git config user.name "lixuan24023551"
+          git config user.email "1979195918@qq.com"
+          git add scripts/build_outputs.py
+          git commit -m "chore: build_outputs.py AS_OF 2026-12-16，重点表替换河北院" || exit 0
+          git push
