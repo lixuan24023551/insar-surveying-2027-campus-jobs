@@ -1,0 +1,25 @@
+name: sync-once
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+# national sync 2026-12-16
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch data
+        run: |
+          set -e
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/BzfgzMmX7a" -o data/jobs.csv
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/bmYhYIyLqC" -o data/watchlist_and_excluded.csv
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/FIU5s6f4kc" -o README.md
+          wc -c data/jobs.csv data/watchlist_and_excluded.csv README.md
+      - name: Commit
+        run: |
+          git config user.name "lixuan24023551"
+          git config user.email "1979195918@qq.com"
+          git add data/jobs.csv data/watchlist_and_excluded.csv README.md
+          git commit -m "data: 2026-12-16 全国新增河北院（测绘工程师）；湖南院转已截止置底；成都局今日最后一天；watch 56" || exit 0
+          git push
