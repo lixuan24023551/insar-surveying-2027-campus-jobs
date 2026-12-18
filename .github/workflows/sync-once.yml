@@ -1,0 +1,26 @@
+name: sync-once
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+# national sync 2026-12-18
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch files
+        run: |
+          set -e
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/IPjiYH6o2B" -o data/jobs.csv
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/8u2mOfEV6c" -o data/watchlist_and_excluded.csv
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/yIytoXCKQG" -o README.md
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/8A49haGTIg" -o scripts/build_outputs.py
+          wc -c data/jobs.csv data/watchlist_and_excluded.csv README.md scripts/build_outputs.py
+      - name: Commit
+        run: |
+          git config user.name "lixuan24023551"
+          git config user.email "1979195918@qq.com"
+          git add data/jobs.csv data/watchlist_and_excluded.csv README.md scripts/build_outputs.py
+          git commit -m "data: 2026-12-18 全国版每日核查（新增9家；复核武汉局今日截止、沈阳局12-20等5家；待关注新增4条）" || exit 0
+          git push
