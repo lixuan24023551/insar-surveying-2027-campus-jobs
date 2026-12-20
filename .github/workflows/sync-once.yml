@@ -1,0 +1,26 @@
+name: sync-once
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+# national sync 2026-12-20
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch files
+        run: |
+          set -e
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/VMDd20fkkt" -o data/jobs.csv
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/xUs6miZmkU" -o data/watchlist_and_excluded.csv
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/NViEZQqtFb" -o README.md
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/Fn5QxZTIPs" -o scripts/build_outputs.py
+          wc -c data/jobs.csv data/watchlist_and_excluded.csv README.md scripts/build_outputs.py
+      - name: Commit
+        run: |
+          git config user.name "lixuan24023551"
+          git config user.email "1979195918@qq.com"
+          git add data/jobs.csv data/watchlist_and_excluded.csv README.md scripts/build_outputs.py
+          git commit -m "data: 2026-12-20 全国版每日核查（新增甘肃能化集团、徕卡测量系统；沈阳局今日最后一天；共106家）" || exit 0
+          git push
