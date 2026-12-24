@@ -1,0 +1,37 @@
+name: sync-live-n1224
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sync data 2026-12-24')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch updated files from CDN
+        run: |
+          set -e
+          curl -fsSL --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 -o data/jobs.csv "https://aka.doubaocdn.com/s/NA5qsUCrSg"
+          curl -fsSL --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 -o data/watchlist_and_excluded.csv "https://aka.doubaocdn.com/s/aJZV6eeyVX"
+          curl -fsSL --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 -o README.md "https://aka.doubaocdn.com/s/ZGQvejVJJs"
+          curl -fsSL --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 -o scripts/build_outputs.py "https://aka.doubaocdn.com/s/GBS8tXNtFo"
+      - name: Validate, build and commit
+        run: |
+          set -e
+          pip install -r requirements.txt
+          python3 scripts/build_outputs.py
+          git config user.name lixuan24023551
+          git config user.email 1979195918@qq.com
+          git add data/jobs.csv data/watchlist_and_excluded.csv README.md scripts/build_outputs.py
+          if git diff --cached --quiet; then echo "no text change"; exit 0; fi
+          git commit -m "chore: daily sync 2026-12-24 (126 units, 73 watch/excluded)"
+          git push
