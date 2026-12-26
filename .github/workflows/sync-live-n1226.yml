@@ -1,0 +1,45 @@
+# temp sync workflow for national repo daily sync 2026-12-26 (deleted after run)
+name: sync-live-n1226
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-live-n1226.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sync data 2026-12-26')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Apply synced files from CDN
+        run: |
+          set -e
+          mkdir -p data scripts
+          curl -fsSL --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 -L "https://aka.doubaocdn.com/s/JeBMIEOZqB" -o data/jobs.csv
+          curl -fsSL --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 -L "https://aka.doubaocdn.com/s/FU4Xhkmwov" -o data/watchlist_and_excluded.csv
+          curl -fsSL --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 -L "https://aka.doubaocdn.com/s/u2HANk60Wt" -o README.md
+          curl -fsSL --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 -L "https://aka.doubaocdn.com/s/ZQYVhOMcFa" -o scripts/build_outputs.py
+          ls -l data/jobs.csv data/watchlist_and_excluded.csv README.md scripts/build_outputs.py
+      - name: Install deps and rebuild
+        run: |
+          set -e
+          pip install -r requirements.txt
+          python3 scripts/build_outputs.py
+      - name: Commit and push text files
+        run: |
+          set -e
+          git config user.name lixuan24023551
+          git config user.email 1979195918@qq.com
+          git add data/jobs.csv data/watchlist_and_excluded.csv README.md scripts/build_outputs.py
+          if git diff --cached --quiet; then echo "no textual changes"; exit 0; fi
+          git diff --cached --stat
+          git commit -m "chore: daily sync 2026-12-26 (134 units, 74 watch/excluded)"
+          git push origin HEAD:main
